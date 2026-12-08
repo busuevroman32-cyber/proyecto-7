@@ -1,0 +1,23 @@
+# Compilación
+build/
+app/build/
+.gradle/
+local.properties
+*.iml
+.idea/
+.kotlin/
+captures/
+*.apk
+*.aab
+
+# Hefesto
+.agent/
+
+# Hefesto: lo que no debe subir a GitHub
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.papelera/
+*.keystore
+*.jks

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre_app"></string>
+    <string name="bienvenida">Твоё приложение готово. Этот экран создал Hefesto: попроси агента добавить что угодно.</string>
+    <string name="titulo_tarjeta">Начни здесь</string>
+    <string name="texto_tarjeta">Код в app/src/main. Экран — в res/layout/actividad_principal.xml; поведение — в ActividadPrincipal.kt.</string>
+    <string name="boton">Нажми меня</string>
+    <string name="sin_toques">Ты ещё не нажимал кнопку.</string>
+    <plurals name="toques">
+        <item quantity="one">Одно касание.</item>
+        <item quantity="other">%d касаний.</item>
+    </plurals>
+</resources>

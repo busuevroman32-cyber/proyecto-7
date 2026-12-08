@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bushuev Proxy — подписка и коины</title>
+  <meta name="description" content="Оформление подписки Bushuev Proxy и покупка коинов. Оплата через Telegram Stars или СБП.">
+  <style>
+    :root{
+      --bg:#070b21;--bg2:#1a1242;--card:#151d3dcc;--card2:#101736ee;--line:#5d86ff55;
+      --text:#f7f9ff;--muted:#aab6dd;--cyan:#00e5ff;--green:#2cffb8;--mag:#ff5ce1;--yellow:#ffe066;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%,#7b3dff55,transparent),
+        radial-gradient(700px 500px at 100% 10%,#00aaff44,transparent),
+        radial-gradient(500px 300px at 50% 100%,#ff4fd822,transparent),
+        linear-gradient(180deg,var(--bg),#0c1433 50%,#081021);
+      padding:20px;}
+    .wrap{max-width:920px;margin:0 auto}
+    .hero{padding:34px 10px 10px;text-align:center}
+    .badge{display:inline-block;padding:8px 14px;border:1px solid #ffffff33;border-radius:999px;color:var(--cyan);font-size:12px;letter-spacing:.14em;margin-bottom:14px;background:#ffffff10}
+    h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1;letter-spacing:.02em}
+    h1 span{color:#a8c8ff}
+    .sub{color:var(--muted);margin:16px auto 0;max-width:620px;line-height:1.6;font-size:16px}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+    .btn{display:inline-block;padding:14px 22px;border-radius:16px;font-size:16px;font-weight:800;text-decoration:none;border:1px solid transparent}
+    .btn.primary{color:#07131a;background:linear-gradient(90deg,var(--green),#43d7ff)}
+    .btn.secondary{color:var(--text);background:#ffffff10;border-color:#ffffff2e}
+    .section{margin-top:28px}
+    .section h2{font-size:24px;margin:0 0 6px}
+    .section p.lead{color:var(--muted);margin:0 0 16px;line-height:1.5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .plan{background:linear-gradient(180deg,#ffffff18,#ffffff08);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 30px #00000035;position:relative;overflow:hidden}
+    .plan.hot{border-color:#ff7adf88;box-shadow:0 0 0 1px #ff7adf44,0 16px 40px #7a2cff33}
+    .tag{font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:.1em}
+    .hot .tag{color:#ff9de8}
+    .name{font-size:26px;font-weight:800;margin:10px 0 4px}
+    .price{font-size:36px;font-weight:800;margin:8px 0}.price small{font-size:15px;color:var(--muted);font-weight:600}
+    .muted{color:var(--muted);font-size:14px;line-height:1.55}
+    .card{background:linear-gradient(180deg,#18214bcc,var(--card2));border:1px solid var(--line);border-radius:24px;padding:22px}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+    .step{padding:18px;border-radius:18px;background:#0b122a99;border:1px solid #4a6bc944}
+    .num{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#5f7cff,#b44dff);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
+    .coin{color:var(--yellow);font-weight:800}
+    .note{margin-top:18px;padding:16px;border-radius:16px;background:#081126;border:1px solid #4a6bc955;color:var(--muted);line-height:1.6;font-size:14px}
+    .foot{margin-top:26px;color:var(--muted);font-size:13px;text-align:center;line-height:1.6;padding:10px}
+    a{color:#8de8ff}
+    .split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    @media (max-width:760px){.split{grid-template-columns:1fr}}
+    ul{margin:10px 0 0;padding-left:20px;color:var(--muted);line-height:1.7}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">BUSHUEV PROXY</div>
+      <h1>Подписка <span>и коины</span></h1>
+      <p class="sub">Оформление подписки и коинов для приложения Bushuev Proxy. Оплата через Telegram Stars или СБП. После оплаты подписки бот выдаёт ссылку активации на купленный срок.</p>
+      <div class="actions">
+        <a class="btn primary" href="/pay">Оплатить СБП</a>
+        <a class="btn secondary" href="https://t.me/" id="tgLink">Открыть бота в Telegram</a>
+      </div>
+      <p class="muted" id="botHint" style="margin-top:10px;font-size:13px">Ссылка на бота: добавьте <code>?bot=имя_бота</code> к адресу страницы.</p>
+    </div>
+
+    <div class="section">
+      <h2>Тарифы подписки</h2>
+      <p class="lead">После оплаты вы получите ссылку активации <code style="color:#c7d7ff">bushuevproxy://activate?...</code> на купленный срок.</p>
+      <div class="grid">
+        <div class="plan">
+          <div class="tag">ЗВЁЗДЫ · СТАРТ</div>
+          <div class="name">2 месяца</div>
+          <div class="price">50 <small>⭐</small></div>
+          <div class="muted">Оплата Telegram Stars в боте.</div>
+        </div>
+        <div class="plan hot">
+          <div class="tag">ЗВЁЗДЫ · ВЫГОДНО</div>
+          <div class="name">6 месяцев</div>
+          <div class="price">100 <small>⭐</small></div>
+          <div class="muted">Оплата Telegram Stars в боте.</div>
+        </div>
+        <div class="plan">
+          <div class="tag">ЗВЁЗДЫ · ГОД</div>
+          <div class="name">1 год</div>
+          <div class="price">150 <small>⭐</small></div>
+          <div class="muted">Оплата Telegram Stars в боте.</div>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="plan">
+          <div class="tag">СБП · СТАРТ</div>
+          <div class="name">2 месяца</div>
+          <div class="price">50 <small>₽</small></div>
+          <div class="muted">Оплата рублями по СБП.</div>
+        </div>
+        <div class="plan hot">
+          <div class="tag">СБП · ВЫГОДНО</div>
+          <div class="name">4 месяца</div>
+          <div class="price">100 <small>₽</small></div>
+          <div class="muted">Оплата рублями по СБП.</div>
+        </div>
+        <div class="plan">
+          <div class="tag">СБП · ГОД</div>
+          <div class="name">1 год</div>
+          <div class="price">225 <small>₽</small></div>
+          <div class="muted">Оплата рублями по СБП.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section split">
+      <div class="card">
+        <h2>Покупка коинов</h2>
+        <p class="lead">Коины для аккаунта Bushuev Proxy. При покупке в боте нужно ввести ID аккаунта из приложения.</p>
+        <div class="grid">
+          <div class="step">
+            <div class="name"><span class="coin">10 000</span> коинов</div>
+            <div class="muted">50 ₽ / 50 ⭐</div>
+          </div>
+          <div class="step">
+            <div class="name"><span class="coin">50 000</span> коинов</div>
+            <div class="muted">200 ₽ / 200 ⭐</div>
+          </div>
+          <div class="step">
+            <div class="name"><span class="coin">100 000</span> коинов</div>
+            <div class="muted">350 ₽ / 350 ⭐</div>
+          </div>
+        </div>
+        <div class="note">При оплате коинов бот попросит ввести ваш <strong>ID аккаунта</strong> (логин/имя в Bushuev Proxy), чтобы зачисление было привязано к нужному аккаунту.</div>
+      </div>
+      <div class="card">
+        <h2>Как это работает</h2>
+        <div class="steps" style="grid-template-columns:1fr">
+          <div class="step"><div class="num">1</div><div class="muted">Откройте бота и нажмите <strong>/buy</strong>.</div></div>
+          <div class="step"><div class="num">2</div><div class="muted">Выберите подписку или пакет коинов. Для коинов введите ID аккаунта из приложения.</div></div>
+          <div class="step"><div class="num">3</div><div class="muted">Оплатите Telegram Stars или СБП по сгенерированной ссылке.</div></div>
+          <div class="step"><div class="num">4</div><div class="muted">Для подписки бот выдаст ссылку активации на купленный срок. Откройте её в Bushuev Proxy.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section card">
+      <h2>Оплата СБП</h2>
+      <p class="lead">На странице оплаты можно выбрать товар, указать Telegram ID и получить ссылку на оплату СБП.</p>
+      <ul>
+        <li>Подписка: после подтверждения оплаты вы получите ссылку активации на выбранный срок.</li>
+        <li>Коины: укажите ID аккаунта в приложении — он будет привязан к заказу.</li>
+        <li>Telegram Stars можно оплатить прямо внутри бота.</li>
+      </ul>
+      <div class="actions" style="justify-content:flex-start;margin-top:18px">
+        <a class="btn primary" href="/pay">Перейти к оплате СБП</a>
+      </div>
+    </div>
+
+    <div class="foot">
+      Bushuev Proxy · оплата подписки и коинов<br>
+      Ссылка активации действует для приложения Bushuev Proxy и выдаётся на срок купленной подписки.
+    </div>
+  </div>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const bot = p.get('bot');
+    if (bot) {
+      const name = bot.replace(/^@/, '');
+      document.getElementById('tgLink').href = 'https://t.me/' + name;
+      document.getElementById('botHint').innerHTML = 'Бот: <a href="https://t.me/' + name + '">@' + name + '</a>';
+    }
+  </script>
+</body>
+</html>
